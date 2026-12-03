@@ -29,7 +29,7 @@ fn cvode_create() {
         assert!(! linsolver.is_null());
 	let r = CVodeSetLinearSolver(cvode_mem, linsolver, ptr::null_mut());
         assert_eq!(r, CVLS_SUCCESS as i32);
-
+        N_VDestroy(y0);
         SUNLinSolFree(linsolver);
         CVodeFree(&mut cvode_mem);
         SUNContext_Free(&mut ctx);
