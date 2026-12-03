@@ -73,6 +73,7 @@ mod tests {
             CVodeFree(&mut cvode_mem);
             SUNLinSolFree(solver);
             SUNMatDestroy(matrix);
+            SUNContext_Free(&mut ctx );
         }
     }
 }
